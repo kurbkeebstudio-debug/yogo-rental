@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YoGo บ้านเช่าและวิลล่าในพัทยา</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Prompt:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102647;--deep:#0a1a33;--gold:#c9a45c;--light:#e8d3a2;--cream:#f7f4ed;--ink:#1c2a40}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:300 16px/1.7 Prompt,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2,h3,.serif{font-family:Marcellus,Prompt,serif;font-weight:400;line-height:1.35}h2{font-size:30px;text-align:center;margin-bottom:28px;color:var(--navy)}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}section{padding:64px 0}img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--deep);padding:10px 22px;font:500 15px Prompt,sans-serif;cursor:pointer}
+.btn.line{background:none;color:inherit}
+html[lang=th] .en,html[lang=en] .th{display:none!important}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfc7b4;background:#fff;color:var(--ink);font:300 15px Prompt,sans-serif}
+label{font-size:13px;display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--light)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+nav{display:flex;gap:22px;align-items:center;font-size:14px}
+#lang{background:none;border:1px solid var(--gold);color:var(--light);padding:4px 12px;cursor:pointer}
+@media(max-width:700px){nav a{display:none}}
+.hero{background:var(--navy);color:var(--light);padding:48px 0 90px;text-align:center}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:24px;align-items:center}
+.hero .ph{width:100%;aspect-ratio:380/439;object-fit:cover}
+.hero svg{width:200px;margin:auto;display:block}.hero h1{font-size:60px;line-height:1.1}
+.hero p{margin-bottom:20px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr 1fr}.hero .mid{grid-column:1/-1;order:-1}}
+</style>
+<header><div class="wrap">
+<a href="#top" class="serif" style="font-size:28px">YoGo</a>
+<nav>
+<a href="#homes"><span class="th">บ้านเช่า</span><span class="en">Homes</span></a>
+<a href="#areas"><span class="th">ทำเล</span><span class="en">Areas</span></a>
+<a href="#steps"><span class="th">ขั้นตอนเช่า</span><span class="en">How to rent</span></a>
+<a href="#contact"><span class="th">ติดต่อเรา</span><span class="en">Contact</span></a>
+<button id="lang">EN</button>
+</nav></div></header>
+<div class="hero" id="top"><div class="wrap">
+<img class="ph" src="img/villa.jpg" alt="Pool villa">
+<div class="mid">
+<svg viewBox="0 0 200 190" fill="none" stroke="#c9a45c" stroke-width="2.5" stroke-linecap="round" aria-label="YoGo logo">
+<path d="M32 128A82 82 0 1 1 174 128M26 128H174M40 139H160M50 149H150M62 159H138M74 169H126"/>
+<circle cx="138" cy="50" r="10" fill="#c9a45c"/>
+<path d="M45 128Q54 105 49 76M53 128Q61 105 54 76M51 74Q38 60 26 76Q40 70 51 76Q36 80 36 95Q45 82 52 77Q60 82 60 95Q68 80 54 75Q68 70 76 80Q70 62 52 73Q54 58 68 56Q54 52 51 72Q46 56 33 60Q46 62 51 74"/>
+<path d="M62 100H164V108H62zM76 108V128M150 108V128M90 108V128M102 108V128M112 108V128M124 108V128M137 108V128M82 100V77H128V100M82 85L152 78L128 90M100 85V100M114 87V100"/>
+</svg>
+<h1>YoGo</h1>
+<p>LUXURY HOUSE RENTALS PATTAYA<br>บ้านเช่ามีระดับและวิลล่าในพัทยา</p>
+<a class="btn" href="#homes"><span class="th">ดูบ้านเช่า</span><span class="en">Browse homes</span></a>
+</div>
+<img class="ph" src="img/living.jpg" alt="Living room">
+</div></div>
+
+<style>
+.search{background:#fff;border-top:3px solid var(--gold);box-shadow:0 12px 30px #0a1a3322;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-45px;position:relative}
+@media(max-width:700px){.search{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.card{background:#fff;display:flex;flex-direction:column}
+.pic{position:relative}.pic img{width:100%;height:220px;object-fit:cover}
+.tag{position:absolute;left:10px;bottom:10px;background:#0a1a33cc;color:#fff;font-size:12px;padding:2px 9px}
+.body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font-size:21px;font-weight:500;color:var(--navy);margin-top:auto}
+.note{text-align:center;font-size:13px;color:#7a6a45;margin-bottom:24px}
+</style>
+<div class="wrap">
+<div class="search">
+<label><span class="th">ทำเล</span><span class="en">Area</span><select id="fa"></select></label>
+<label><span class="th">ห้องนอนขั้นต่ำ</span><span class="en">Min. bedrooms</span><select id="fb"><option value="0">–</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label><span class="th">งบต่อเดือนไม่เกิน</span><span class="en">Max. monthly budget</span><select id="fp"><option value="0">–</option><option value="50000">฿50,000</option><option value="80000">฿80,000</option><option value="120000">฿120,000</option><option value="200000">฿200,000</option></select></label>
+</div>
+<section id="homes">
+<h2><span class="th">บ้านและวิลล่าให้เช่า</span><span class="en">Homes & villas for rent</span></h2>
+<p class="note"><span class="th">รายการ ราคา และรูปภาพเป็นข้อมูลตัวอย่าง ยังไม่ใช่บ้านที่เปิดให้เช่าจริง</span><span class="en">Sample listings, prices and images. These are not real available homes.</span></p>
+<div class="grid" id="list" aria-live="polite"></div>
+</section>
+</div>
+
+<style>
+#areas{background:var(--navy);color:var(--light)}#areas h2{color:var(--light)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.box{border:1px solid #c9a45c66;padding:22px}.box h3{margin-bottom:6px}
+</style>
+<section id="areas"><div class="wrap"><h2><span class="th">ทำเลยอดนิยม</span><span class="en">Popular areas</span></h2><div class="cols" id="areaList"></div></div></section>
+
+<section id="steps"><div class="wrap"><h2><span class="th">เช่าง่ายใน 4 ขั้นตอน</span><span class="en">Rent in 4 steps</span></h2><div class="cols">
+<div class="box"><h3>1 · <span class="th">เลือกบ้าน</span><span class="en">Choose</span></h3><p class="th">ค้นหาตามทำเล ขนาด และงบประมาณ</p><p class="en">Search by area, size and budget.</p></div>
+<div class="box"><h3>2 · <span class="th">นัดชม</span><span class="en">View</span></h3><p class="th">ส่งข้อความนัดวันเข้าชมบ้าน</p><p class="en">Message us to arrange a viewing.</p></div>
+<div class="box"><h3>3 · <span class="th">ทำสัญญา</span><span class="en">Sign</span></h3><p class="th">ตกลงเงื่อนไข เงินประกัน และค่าน้ำค่าไฟ</p><p class="en">Agree terms, deposit and utility charges.</p></div>
+<div class="box"><h3>4 · <span class="th">เข้าอยู่</span><span class="en">Move in</span></h3><p class="th">ตรวจรับบ้านร่วมกันและรับกุญแจ</p><p class="en">Check the house together and get the keys.</p></div>
+</div></div></section>
+
+<style>
+#contact{background:#fff}.two{display:grid;grid-template-columns:1fr 1.4fr;gap:36px}
+form{display:grid;gap:12px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.wa{display:inline-block;background:#128c4b;color:#fff;font-weight:500;padding:10px 20px;border-radius:30px;margin:12px 0}
+.wa.float{position:fixed;right:16px;bottom:16px;margin:0;z-index:6;box-shadow:0 4px 14px #0005}
+footer{padding-bottom:80px!important}
+footer{background:var(--deep);color:var(--light);text-align:center;padding:28px;font-size:14px}
+</style>
+<section id="contact"><div class="wrap"><h2><span class="th">สนใจนัดชมบ้าน</span><span class="en">Arrange a viewing</span></h2><div class="two">
+<div><h3>YoGo Pattaya</h3><p id="info"></p>
+<a class="wa" href="https://wa.me/qr/VHMENREN4S6WK1" target="_blank" rel="noopener"><span class="th">แชทผ่าน WhatsApp</span><span class="en">Chat on WhatsApp</span></a>
+<img src="img/whatsapp-qr.png" alt="WhatsApp QR code" width="200" style="background:#fff">
+<p><span class="th">หรือสแกน QR ด้วยกล้อง WhatsApp</span><span class="en">Or scan with the WhatsApp camera</span></p></div>
+<form id="form">
+<label><span class="th">ชื่อ</span><span class="en">Name</span><input id="n" required></label>
+<label><span class="th">เบอร์โทร หรือ LINE ID</span><span class="en">Phone or LINE ID</span><input id="c" required></label>
+<label><span class="th">บ้านที่สนใจ</span><span class="en">Home of interest</span><select id="h"></select></label>
+<label><span class="th">วันที่อยากเข้าชม</span><span class="en">Preferred viewing date</span><input id="d" type="date"></label>
+<button class="btn"><span class="th">สร้างข้อความ</span><span class="en">Create message</span></button>
+<div id="out" hidden>
+<p class="th">ยังไม่ได้ส่ง กรุณาคัดลอกข้อความ แล้วเปิด WhatsApp เพื่อวางและส่ง</p><p class="en">Not sent yet. Copy the message, then open WhatsApp, paste and send.</p>
+<textarea id="msg" rows="5" readonly></textarea>
+<button type="button" class="btn line" id="copy">Copy</button> <a class="wa" href="https://wa.me/qr/VHMENREN4S6WK1" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+</form></div></div></section>
+<a class="wa float" href="https://wa.me/qr/VHMENREN4S6WK1" target="_blank" rel="noopener">WhatsApp</a>
+<footer>© YoGo · Luxury House Rentals Pattaya</footer>
+
+<script>
+// ===== แก้ข้อมูลติดต่อตรงนี้ =====
+const CONTACT={phone:"0XX-XXX-XXXX",line:"@your-line-id",email:"your@email.com"};
+// ===== แก้รายการบ้านตรงนี้ =====
+const AREAS={pratumnak:["พระตำหนัก","Pratumnak","เนินเขาติดทะเล เงียบสงบ ใกล้ตัวเมือง","Quiet seaside hill close to the city"],
+jomtien:["จอมเทียน","Jomtien","ชายหาดยาว ร้านอาหารและร้านค้าครบ","Long beach with plenty of dining and shops"],
+east:["พัทยาตะวันออก","East Pattaya","บ้านหลังใหญ่ พื้นที่กว้าง เหมาะกับครอบครัว","Larger houses and plots, good for families"],
+wongamat:["วงศ์อมาตย์","Wongamat","โซนหาดฝั่งเหนือ บรรยากาศเป็นส่วนตัว","Private-feeling beach area in the north"]};
+// [th, en, area, bed, bath, sqm, price/month, image, position]
+let HOMES=[
+["วิลล่าสระอินฟินิตี้","Infinity Pool Villa","pratumnak",4,5,450,150000,"villa","center"],
+["บ้านริมหาดสไตล์โมเดิร์น","Modern Beach House","jomtien",3,3,280,85000,"villa","right"],
+["เรสซิเดนซ์เพดานสูง","Double-Height Residence","wongamat",3,4,320,110000,"living","center"],
+["บ้านครอบครัวพร้อมสระ","Family Pool Home","east",3,2,220,45000,"villa","left"],
+["แกรนด์วิลล่า","Grand Villa","east",5,6,600,190000,"living","right"],
+["ทาวน์โฮมใกล้ทะเล","Townhome near the Sea","jomtien",2,2,140,35000,"living","left"]];
+
+const $=id=>document.getElementById(id);
+let lang="th";
+const money=n=>"฿"+n.toLocaleString("en-US");
+function render(){
+ const i=lang=="th"?0:1,t=(a,b)=>i?b:a;
+ const area=$("fa").value,pick=$("h").value;
+ $("fa").innerHTML=`<option value="">${t("ทุกทำเล","All areas")}</option>`+Object.entries(AREAS).map(([k,v])=>`<option value="${k}">${v[i]}</option>`).join("");
+ $("fa").value=area;
+ $("h").innerHTML=`<option value="">${t("ยังไม่แน่ใจ","Not sure yet")}</option>`+HOMES.map((h,k)=>`<option value="${k}">${h[i]}</option>`).join("");
+ $("h").value=pick;
+ $("areaList").innerHTML=Object.values(AREAS).map(v=>`<div class="box"><h3>${v[i]}</h3><p>${v[i+2]}</p></div>`).join("");
+ $("info").innerHTML=`${t("โทร","Phone")}: ${CONTACT.phone}<br>LINE: ${CONTACT.line}<br>Email: ${CONTACT.email}`;
+ list();
+}
+function list(){
+ const i=lang=="th"?0:1,t=(a,b)=>i?b:a,a=$("fa").value,b=+$("fb").value,p=+$("fp").value;
+ const found=HOMES.map((h,k)=>[h,k]).filter(([h])=>(!a||h[2]==a)&&h[3]>=b&&(!p||h[6]<=p));
+ $("list").innerHTML=found.map(([h,k])=>`<article class="card"><div class="pic"><img src="${/^(http|img\/)/.test(h[7])?h[7]:"img/"+h[7]+".jpg"}" style="object-position:${h[8]}" alt=""><span class="tag">${t("ตัวอย่าง · ภาพประกอบ","Sample · illustration")}</span></div>
+ <div class="body"><h3>${h[i]}</h3><p>${AREAS[h[2]][i]}</p><p>${h[3]} ${t("ห้องนอน","bed")} · ${h[4]} ${t("ห้องน้ำ","bath")} · ${h[5]} ${t("ตร.ม.","m²")}</p>
+ <p class="price">${money(h[6])} <small>/ ${t("เดือน","month")}</small></p><a class="btn" href="#contact" data-k="${k}">${t("สนใจหลังนี้","Enquire")}</a></div></article>`).join("")
+ ||`<p>${t("ไม่พบบ้านตามเงื่อนไข ลองปรับตัวกรอง","No matching homes. Try changing the filters.")}</p>`;
+}
+["fa","fb","fp"].forEach(id=>$(id).onchange=list);
+$("list").onclick=e=>{const k=e.target.closest("[data-k]");if(k)$("h").value=k.dataset.k};
+$("lang").onclick=()=>{lang=lang=="th"?"en":"th";document.documentElement.lang=lang;$("lang").textContent=lang=="th"?"EN":"ไทย";$("out").hidden=true;render()};
+$("form").onsubmit=e=>{e.preventDefault();const h=HOMES[$("h").value===""?-1:+$("h").value],i=lang=="th"?0:1;
+ $("msg").value=(i?["Hello YoGo, I'd like to view a home.","Name","Contact","Home","Date","Not sure yet"]:["สวัสดี YoGo สนใจนัดชมบ้าน","ชื่อ","ติดต่อ","บ้าน","วันที่","ยังไม่แน่ใจ"]).reduce((s,_,n,l)=>n?s:`${l[0]}\n${l[1]}: ${$("n").value}\n${l[2]}: ${$("c").value}\n${l[3]}: ${h?h[i]:l[5]}\n${l[4]}: ${$("d").value||"-"}`,"");
+ $("out").hidden=false;saveInquiry(h,i)};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").value);$("copy").textContent="Copied ✓"}catch(e){$("msg").select()}setTimeout(()=>$("copy").textContent="Copy",2000)};
+// ===== ตั้งค่า Supabase (Project Settings > API) =====
+const SB={url:"https://YOUR-PROJECT-ID.supabase.co",key:"YOUR-ANON-OR-PUBLISHABLE-KEY"};
+const sbOn=()=>!SB.url.includes("YOUR-");
+const sb=(path,opt={})=>fetch(SB.url+"/rest/v1/"+path,{...opt,headers:{apikey:SB.key,"Content-Type":"application/json",...opt.headers}});
+async function loadHomes(){
+ if(!sbOn())return;
+ try{const r=await sb("homes?select=*&is_active=eq.true&order=sort.asc,id.asc");if(!r.ok)throw 0;
+  const d=await r.json();
+  if(d.length){HOMES=d.map(x=>[x.name_th,x.name_en,x.area,x.bed,x.bath,x.sqm,x.price,x.image,x.position||"center",x.id]);render()}
+ }catch(e){console.warn("Supabase: ใช้ข้อมูลสำรองในหน้าเว็บ")}
+}
+async function saveInquiry(h,i){
+ if(!sbOn())return;
+ try{await sb("inquiries",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({
+  name:$("n").value,contact:$("c").value,home_id:h&&h[9]||null,home_name:h?h[i]:null,viewing_date:$("d").value||null,lang})})
+ }catch(e){console.warn("บันทึกคำขอไม่สำเร็จ")}
+}
+render();loadHomes();
+</script>
+</body>
+</html>
