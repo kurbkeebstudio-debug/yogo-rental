@@ -33,9 +33,13 @@ export default async function HomeDetailPage({
     rawLang === "en" || rawLang === "zh" || rawLang === "ru" ? rawLang : "th";
 
   const whatsappUrl =
-    process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/qr/VHMENREN4S6WK1";
+    process.env.NEXT_PUBLIC_WHATSAPP_URL ||
+    process.env.NEXT_WHATSAPP_URL ||
+    "https://wa.me/qr/VHMENREN4S6WK1";
   const lineUrl =
-    process.env.NEXT_PUBLIC_LINE_URL || "https://line.me/R/ti/p/@yogo-pattaya";
+    process.env.NEXT_PUBLIC_LINE_URL ||
+    process.env.NEXT_LINE_URL ||
+    "https://line.me/R/ti/p/@yogo-pattaya";
 
   return (
     <HomeDetailClient

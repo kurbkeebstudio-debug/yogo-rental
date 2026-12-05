@@ -22,9 +22,13 @@ async function loadHomes(): Promise<Home[]> {
 export default async function Page() {
   const homes = await loadHomes();
   const whatsappUrl =
-    process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/qr/VHMENREN4S6WK1";
+    process.env.NEXT_PUBLIC_WHATSAPP_URL ||
+    process.env.NEXT_WHATSAPP_URL ||
+    "https://wa.me/qr/VHMENREN4S6WK1";
   const lineUrl =
-    process.env.NEXT_PUBLIC_LINE_URL || "https://line.me/R/ti/p/@yogo-pattaya";
+    process.env.NEXT_PUBLIC_LINE_URL ||
+    process.env.NEXT_LINE_URL ||
+    "https://line.me/R/ti/p/@yogo-pattaya";
 
   return (
     <HomePortal
