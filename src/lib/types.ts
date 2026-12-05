@@ -18,6 +18,7 @@ export interface Home {
   price: number;
   image: string;
   images?: string[] | null;
+  map_url?: string | null;
   position?: string | null;
   sort?: number | null;
   is_active: boolean;

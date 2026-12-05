@@ -20,10 +20,63 @@ const EMPTY_FORM = {
   bath: 3,
   sqm: 250,
   price: 55000,
+  map_url: "",
   images: [] as string[],
   sort: 0,
   is_active: true,
 };
+
+/**
+ * บีบอัดรูปภาพฝั่งเบราว์เซอร์ก่อนอัปโหลด (ย่อกว้างสุด 1600px + แปลงเป็น WebP คุณภาพ 82%)
+ * ช่วยลดขนาดไฟล์ 80-95% แต่ภาพยังคมชัดสวยเหมือนเดิม และประหยัดพื้นที่ Supabase Storage
+ */
+async function compressImageFile(file: File): Promise<File> {
+  if (!file.type.startsWith("image/")) return file;
+  return new Promise((resolve) => {
+    const img = new Image();
+    const objUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(objUrl);
+      const maxDim = 1600;
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width >= height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        resolve(file);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob || blob.size >= file.size) {
+            resolve(file);
+            return;
+          }
+          const baseName = file.name.replace(/\.[^.]+$/, "");
+          resolve(new File([blob], `${baseName}.webp`, { type: "image/webp" }));
+        },
+        "image/webp",
+        0.82
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      resolve(file);
+    };
+    img.src = objUrl;
+  });
+}
 
 export default function AdminPage() {
   const [authed, setAuthed] = useState(false);
@@ -96,10 +149,17 @@ export default function AdminPage() {
     const files = e.target.files;
     if (!files || files.length === 0) return;
     setUploading(true);
-    setNotice("");
+    setNotice("กำลังบีบอัดและอัปโหลดรูปภาพ...");
     try {
+      const origList = Array.from(files);
+      const origBytes = origList.reduce((s, f) => s + f.size, 0);
+      const compressed = await Promise.all(
+        origList.map((f) => compressImageFile(f))
+      );
+      const newBytes = compressed.reduce((s, f) => s + f.size, 0);
+
       const fd = new FormData();
-      Array.from(files).forEach((f) => fd.append("files", f));
+      compressed.forEach((f) => fd.append("files", f));
       const res = await fetch("/api/upload", { method: "POST", body: fd });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "อัปโหลดไม่สำเร็จ");
@@ -107,7 +167,11 @@ export default function AdminPage() {
         ...prev,
         images: [...prev.images, ...(data.urls || [])],
       }));
-      setNotice(`อัปโหลดรูปสำเร็จ ${(data.urls || []).length} รูป`);
+      const mbOrig = (origBytes / 1024 / 1024).toFixed(2);
+      const mbNew = (newBytes / 1024 / 1024).toFixed(2);
+      setNotice(
+        `อัปโหลดรูปสำเร็จ ${(data.urls || []).length} รูป (บีบอัดจาก ${mbOrig} MB เหลือ ${mbNew} MB)`
+      );
     } catch (err) {
       setNotice(err instanceof Error ? err.message : "อัปโหลดไม่สำเร็จ");
     } finally {
@@ -166,6 +230,7 @@ export default function AdminPage() {
       bath: h.bath,
       sqm: h.sqm,
       price: h.price,
+      map_url: h.map_url || "",
       images: getHomeGallery(h),
       sort: h.sort || 0,
       is_active: h.is_active,
@@ -413,6 +478,14 @@ export default function AdminPage() {
                   className="w-full px-3 py-2 rounded bg-ink border border-gold/25 text-sm text-white"
                 />
               </div>
+
+              <input
+                type="url"
+                placeholder="📍 ลิงก์ Google Maps (https://maps.app.goo.gl/...)"
+                value={form.map_url}
+                onChange={(e) => setForm({ ...form, map_url: e.target.value })}
+                className="w-full px-3 py-2 rounded bg-ink border border-gold/25 text-xs text-white"
+              />
 
               <textarea
                 rows={2}

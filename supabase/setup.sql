@@ -18,6 +18,7 @@ create table if not exists homes (
   price int not null, -- บาท/เดือน
   image text not null default '/img/villa.jpg',
   images text[] not null default '{}',
+  map_url text default '',
   position text default 'center',
   sort int default 0,
   is_active boolean not null default true,
@@ -39,6 +40,13 @@ create table if not exists inquiries (
 
 alter table homes enable row level security;
 alter table inquiries enable row level security;
+
+-- ให้สิทธิ์ role ของ Supabase เข้าถึงตารางและ sequence
+grant usage on schema public to anon, authenticated, service_role;
+grant select on table homes to anon, authenticated;
+grant insert on table inquiries to anon, authenticated;
+grant all on table homes, inquiries to service_role;
+grant usage, select on all sequences in schema public to anon, authenticated, service_role;
 
 -- ทุกคนดูบ้านที่เปิดแสดงได้ (แก้ไขผ่าน API Admin ที่ใช้ Service Role Key เท่านั้น)
 drop policy if exists "public read homes" on homes;

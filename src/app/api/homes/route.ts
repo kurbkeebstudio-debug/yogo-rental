@@ -89,6 +89,7 @@ export async function POST(req: NextRequest) {
     price: Number(body.price) || 0,
     image: cover,
     images: images.length > 0 ? images : [cover],
+    map_url: String(body.map_url || "").trim(),
     position: body.position || "center",
     sort: Number(body.sort) || 0,
     is_active: body.is_active !== false,

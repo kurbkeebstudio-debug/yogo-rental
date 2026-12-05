@@ -68,6 +68,7 @@ export async function PATCH(
     "desc_zh",
     "desc_ru",
     "area",
+    "map_url",
     "position",
     "is_active",
   ];

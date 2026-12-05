@@ -317,6 +317,17 @@ export default function HomePortal({
                       <span>
                         📐 {home.sqm} {t.sqmLabel}
                       </span>
+                      {home.map_url && (
+                        <a
+                          href={home.map_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-auto text-gold hover:underline"
+                          title="Google Maps"
+                        >
+                          📍 Map
+                        </a>
+                      )}
                     </div>
 
                     {desc && (

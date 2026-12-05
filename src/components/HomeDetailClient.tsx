@@ -152,6 +152,27 @@ export default function HomeDetailClient({
               </span>
             </div>
 
+            {home.map_url && (
+              <div className="mt-4">
+                <a
+                  href={home.map_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink border border-gold/40 text-gold text-sm font-semibold hover:bg-gold/10 transition"
+                >
+                  📍{" "}
+                  {lang === "th"
+                    ? "เปิดดูตำแหน่งบน Google Maps"
+                    : lang === "zh"
+                    ? "在 Google 地图中查看位置"
+                    : lang === "ru"
+                    ? "Открыть на Google Картах"
+                    : "Open Location in Google Maps"}{" "}
+                  ↗
+                </a>
+              </div>
+            )}
+
             {desc && (
               <div className="mt-5">
                 <h2 className="text-sm font-semibold text-gold mb-2">
