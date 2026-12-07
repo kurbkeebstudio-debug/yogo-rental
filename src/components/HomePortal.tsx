@@ -154,46 +154,67 @@ export default function HomePortal({
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-gold/20 bg-night text-sand">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-35"
-          style={{ backgroundImage: "url('/img/villa.jpg')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/40" />
-        <div className="relative max-w-6xl mx-auto px-4 py-20 sm:py-28">
-          <p className="text-xs uppercase tracking-[0.25em] text-gold mb-3">
-            PATTAYA • THAILAND
-          </p>
-          <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white max-w-2xl leading-tight">
-            {t.heroTitle}
-          </h1>
-          <p className="mt-4 text-sand/85 max-w-xl text-base sm:text-lg">
-            {t.heroDesc}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#homes"
-              className="px-6 py-3 rounded-lg bg-gold text-ink font-semibold hover:brightness-110 transition"
+      <section className="bg-night text-sand border-b border-gold/25 py-12 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-[1fr_1.3fr_1fr] gap-6 items-center text-center">
+          <img
+            src="/img/villa.jpg"
+            alt="Pool villa"
+            className="w-full aspect-[380/439] object-cover rounded-sm shadow-lg"
+          />
+          <div className="col-span-2 md:col-span-1 order-first md:order-none flex flex-col items-center">
+            <svg
+              viewBox="0 0 200 190"
+              fill="none"
+              stroke="#c9a45c"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              aria-label="YoGo logo"
+              className="w-44 sm:w-48 mx-auto mb-2"
             >
-              {t.heroCta}
-            </a>
-            <a
-              href={lineUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-3 rounded-lg bg-[#06C755] text-white font-semibold hover:brightness-110 transition"
-            >
-              {t.chatLine}
-            </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-3 rounded-lg bg-[#25D366] text-ink font-semibold hover:brightness-110 transition"
-            >
-              {t.chatWhatsapp}
-            </a>
+              <path d="M32 128A82 82 0 1 1 174 128M26 128H174M40 139H160M50 149H150M62 159H138M74 169H126" />
+              <circle cx="138" cy="50" r="10" fill="#c9a45c" />
+              <path d="M45 128Q54 105 49 76M53 128Q61 105 54 76M51 74Q38 60 26 76Q40 70 51 76Q36 80 36 95Q45 82 52 77Q60 82 60 95Q68 80 54 75Q68 70 76 80Q70 62 52 73Q54 58 68 56Q54 52 51 72Q46 56 33 60Q46 62 51 74" />
+              <path d="M62 100H164V108H62zM76 108V128M150 108V128M90 108V128M102 108V128M112 108V128M124 108V128M137 108V128M82 100V77H128V100M82 85L152 78L128 90M100 85V100M114 87V100" />
+            </svg>
+            <h1 className="text-5xl sm:text-6xl font-serif text-sand leading-none">
+              YoGo
+            </h1>
+            <p className="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-gold">
+              LUXURY HOUSE RENTALS PATTAYA
+            </p>
+            <p className="mt-1 text-sm sm:text-base text-sand/90 max-w-md">
+              {t.heroTitle}
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <a
+                href="#homes"
+                className="px-6 py-2.5 rounded-lg bg-gold text-deep font-semibold hover:brightness-110 transition"
+              >
+                {t.heroCta}
+              </a>
+              <a
+                href={lineUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-lg bg-[#06C755] text-white font-semibold hover:brightness-110 transition"
+              >
+                {t.chatLine}
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-lg bg-[#25D366] text-deep font-semibold hover:brightness-110 transition"
+              >
+                {t.chatWhatsapp}
+              </a>
+            </div>
           </div>
+          <img
+            src="/img/living.jpg"
+            alt="Living room"
+            className="w-full aspect-[380/439] object-cover rounded-sm shadow-lg"
+          />
         </div>
       </section>
 
