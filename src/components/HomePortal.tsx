@@ -101,7 +101,7 @@ export default function HomePortal({
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navbar */}
-      <header className="sticky top-0 z-40 bg-ink/95 backdrop-blur border-b border-gold/20">
+      <header className="sticky top-0 z-40 bg-deep/95 backdrop-blur border-b border-gold/25 text-sand">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <a href="#" className="flex items-baseline gap-2">
             <span className="text-2xl font-serif font-bold tracking-wide text-gold">
@@ -204,7 +204,7 @@ export default function HomePortal({
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
               {t.homesTitle}
             </h2>
-            <p className="text-sm text-sand/65 mt-1">
+            <p className="text-sm text-ink/65 mt-1">
               {filteredHomes.length} / {initialHomes.length}
             </p>
           </div>
@@ -259,7 +259,7 @@ export default function HomePortal({
 
         {/* Grid */}
         {filteredHomes.length === 0 ? (
-          <div className="text-center py-16 bg-night rounded-xl border border-gold/15 text-sand/70">
+          <div className="text-center py-16 bg-white rounded-xl border border-gold/25 text-ink/70">
             {t.noResults}
           </div>
         ) : (
@@ -360,7 +360,7 @@ export default function HomePortal({
       </section>
 
       {/* Popular Areas */}
-      <section id="areas" className="bg-night/60 border-y border-gold/15 py-14">
+      <section id="areas" className="bg-night text-sand border-y border-gold/25 py-14">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-6">
             {t.areasTitle}
@@ -402,7 +402,7 @@ export default function HomePortal({
           {t.steps.map((s) => (
             <div
               key={s.title}
-              className="p-5 rounded-xl bg-night border border-gold/20"
+              className="p-5 rounded-xl bg-white border border-gold/25 shadow-sm"
             >
               <h3 className="font-semibold text-gold">{s.title}</h3>
               <p className="text-sm text-sand/75 mt-2">{s.desc}</p>
@@ -412,7 +412,7 @@ export default function HomePortal({
       </section>
 
       {/* Contact & Viewing Form */}
-      <section id="contact" className="bg-night border-t border-gold/20 py-16">
+      <section id="contact" className="bg-white border-t border-gold/25 py-16">
         <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white">
@@ -451,7 +451,7 @@ export default function HomePortal({
 
           <form
             onSubmit={handleSubmit}
-            className="bg-ink p-6 rounded-xl border border-gold/25 space-y-4"
+            className="bg-cream p-6 rounded-xl border border-gold/30 space-y-4"
           >
             <div>
               <label className="block text-xs text-sand/75 mb-1">

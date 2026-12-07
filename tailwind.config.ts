@@ -5,10 +5,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#222936",
-        night: "#2c3545",
+        ink: "#1c2a40",
+        night: "#102647",
+        deep: "#0a1a33",
+        cream: "#f7f4ed",
         gold: "#c9a45c",
-        sand: "#f5efe4",
+        sand: "#e8d3a2",
       },
       fontFamily: {
         serif: ["Georgia", "'Noto Serif Thai'", "serif"],
