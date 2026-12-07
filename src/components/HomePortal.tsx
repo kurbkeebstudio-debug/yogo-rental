@@ -154,7 +154,7 @@ export default function HomePortal({
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-gold/20">
+      <section className="relative overflow-hidden border-b border-gold/20 bg-night text-sand">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-35"
           style={{ backgroundImage: "url('/img/villa.jpg')" }}
